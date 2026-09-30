@@ -1,0 +1,16 @@
+# Personal data - NEVER commit
+chat_export/
+chroma_db/
+
+# Environment / cache
+.gradio/
+__pycache__/
+*.pyc
+.env
+
+# Test docs are fine to keep, but excluding just in case they get replaced with something bigger later
+
+# Raw chat export files (contain real personal conversation data)
+chat_export.json
+conversations-000.zip
+*.zip
