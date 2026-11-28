@@ -14,3 +14,33 @@ __pycache__/
 chat_export.json
 conversations-000.zip
 *.zip
+
+# Personal documents and converted outputs (may contain sensitive content)
+documents/
+converted/
+*.pdf
+*.docx
+*.doc
+staging/
+kb_chroma/
+converted_*/
+
+# Job runner and evaluation outputs (may quote document content)
+jobs/
+logs/
+backups/
+eval_results/
+model_cache/
+
+# Release files for the school PC (built by install/make_release.sh)
+dist/
+
+# Test questions about real reports, and scratch/test data (kept on this PC only)
+gold_*.json
+!gold_questions.json
+kb_scale/
+scale_staging/
+_old_*/
+_to_delete*
+*.log
+env_*.txt

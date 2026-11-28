@@ -1,0 +1,30 @@
+{
+ "table": "std101c_revisions",
+ "document": "HIP-STD-101_RevC",
+ "header": [
+  "Revision",
+  "Date",
+  "Description of Change",
+  "Approved By"
+ ],
+ "rows": [
+  [
+   "A",
+   "2024-03-12",
+   "Initial release",
+   "R. Almeida"
+  ],
+  [
+   "B",
+   "2025-01-20",
+   "Updated dimensions table; corrected yield strength for class 8.8",
+   "R. Almeida"
+  ],
+  [
+   "C",
+   "2026-06-05",
+   "Added size M20; raised minimum zinc coating thickness",
+   "T. Okafor"
+  ]
+ ]
+}

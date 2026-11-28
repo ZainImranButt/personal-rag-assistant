@@ -1,0 +1,24 @@
+# Document Assistant - started by systemd for this user (installed by install.sh; edits are overwritten on update)
+[Unit]
+Description=Document Assistant (questions about the school and company documents)
+After=default.target
+
+[Service]
+Type=simple
+WorkingDirectory=@APP@
+UnsetEnvironment=PYTHONPATH
+Environment=PYTHONUNBUFFERED=1
+Environment=HF_HUB_OFFLINE=1
+Environment=TRANSFORMERS_OFFLINE=1
+Environment=GRADIO_ANALYTICS_ENABLED=False
+Environment=DOC_CONVERT_PYTHON=@ENV_CONVERT@/bin/python
+# wait (up to 2 minutes) for the Ollama model server, which starts at boot as a system service
+ExecStartPre=/bin/sh -c 'for i in $(seq 60); do curl -fsS -o /dev/null http://127.0.0.1:11434/api/version && exit 0; sleep 2; done; exit 1'
+ExecStart=@ENV_APP@/bin/python school_app.py
+Restart=always
+RestartSec=10
+StandardOutput=append:@APP@/logs/app.log
+StandardError=append:@APP@/logs/app.log
+
+[Install]
+WantedBy=default.target

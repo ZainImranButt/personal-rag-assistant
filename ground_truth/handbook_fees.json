@@ -1,0 +1,69 @@
+{
+ "table": "handbook_fees",
+ "document": "Staff_Handbook",
+ "header": [
+  "Grade",
+  "Tuition",
+  "Activity Fee",
+  "Lab and Library",
+  "Total per Term"
+ ],
+ "rows": [
+  [
+   "Grade 1",
+   4200,
+   300,
+   150,
+   4650
+  ],
+  [
+   "Grade 2",
+   4200,
+   300,
+   150,
+   4650
+  ],
+  [
+   "Grade 3",
+   4500,
+   350,
+   200,
+   5050
+  ],
+  [
+   "Grade 4",
+   4500,
+   350,
+   200,
+   5050
+  ],
+  [
+   "Grade 5",
+   4800,
+   400,
+   250,
+   5450
+  ],
+  [
+   "Grade 6",
+   5100,
+   400,
+   300,
+   5800
+  ],
+  [
+   "Grade 7",
+   5400,
+   450,
+   400,
+   6250
+  ],
+  [
+   "Grade 8",
+   5400,
+   450,
+   400,
+   6250
+  ]
+ ]
+}

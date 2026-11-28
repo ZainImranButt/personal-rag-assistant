@@ -1,0 +1,6 @@
+[Unit]
+Description=Document Assistant - nightly backup of the knowledge base and documents
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash @APP@/../backup.sh @APP@

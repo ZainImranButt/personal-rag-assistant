@@ -1,0 +1,10 @@
+[Unit]
+Description=Document Assistant - nightly backup at 02:30
+
+[Timer]
+OnCalendar=*-*-* 02:30
+# if the computer was off at 02:30, back up as soon as it is on again
+Persistent=true
+
+[Install]
+WantedBy=timers.target

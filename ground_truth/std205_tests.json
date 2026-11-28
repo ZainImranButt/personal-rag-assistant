@@ -1,0 +1,31 @@
+{
+ "table": "std205_tests",
+ "document": "HIP-STD-205_RevA",
+ "header": [
+  "Test",
+  "Method Clause",
+  "Frequency"
+ ],
+ "rows": [
+  [
+   "Tensile strength",
+   "6.1",
+   "Every lot"
+  ],
+  [
+   "Hardness",
+   "6.2",
+   "Every lot"
+  ],
+  [
+   "Coating thickness",
+   "6.3",
+   "Every 5th lot"
+  ],
+  [
+   "Dimensional check",
+   "6.4",
+   "Every lot"
+  ]
+ ]
+}

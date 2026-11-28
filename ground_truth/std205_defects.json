@@ -1,0 +1,36 @@
+{
+ "table": "std205_defects",
+ "document": "HIP-STD-205_RevA",
+ "header": [
+  "Defect Class",
+  "Example",
+  "AQL (%)"
+ ],
+ "rows": [
+  [
+   "Critical",
+   "Cracked head or missing thread",
+   "0"
+  ],
+  [
+   "Major",
+   "Wrong property class marking",
+   "1.0"
+  ],
+  [
+   "Major",
+   "Thread out of tolerance",
+   "1.0"
+  ],
+  [
+   "Minor",
+   "Coating blemish",
+   "2.5"
+  ],
+  [
+   "Minor",
+   "Burr on head edge",
+   "2.5"
+  ]
+ ]
+}

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Restart Assistant
+Comment=Restart the Document Assistant if it seems stuck
+Exec=sh -c "systemctl --user restart rag-assistant.service && notify-send 'Document Assistant' 'Restarting. It is ready again in about a minute; then reload the page.'"
+Icon=view-refresh
+Terminal=false
+Categories=Office;

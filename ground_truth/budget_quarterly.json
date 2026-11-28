@@ -1,0 +1,78 @@
+{
+ "table": "budget_quarterly",
+ "document": "Annual_Budget_2026",
+ "header": [
+  "Department",
+  "Q1",
+  "Q2",
+  "Q3",
+  "Q4",
+  "Annual Total"
+ ],
+ "rows": [
+  [
+   "Teaching Salaries",
+   410,
+   410,
+   415,
+   415,
+   1650
+  ],
+  [
+   "Administration",
+   95,
+   90,
+   92,
+   98,
+   375
+  ],
+  [
+   "Science Laboratory",
+   40,
+   25,
+   30,
+   22,
+   117
+  ],
+  [
+   "Library",
+   18,
+   12,
+   14,
+   10,
+   54
+  ],
+  [
+   "Sports and Activities",
+   35,
+   48,
+   30,
+   41,
+   154
+  ],
+  [
+   "Maintenance",
+   60,
+   55,
+   70,
+   64,
+   249
+  ],
+  [
+   "IT and Equipment",
+   52,
+   20,
+   45,
+   18,
+   135
+  ],
+  [
+   "Total",
+   710,
+   660,
+   696,
+   668,
+   2734
+  ]
+ ]
+}

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Open Assistant
+Comment=Open the Document Assistant in the web browser
+Exec=xdg-open http://127.0.0.1:@PORT@
+Icon=help-browser
+Terminal=false
+Categories=Office;

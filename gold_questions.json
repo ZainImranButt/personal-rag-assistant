@@ -1,0 +1,563 @@
+[
+ {
+  "id": 1,
+  "type": "lookup",
+  "document": "Staff_Handbook",
+  "question": "What is the total fee per term for Grade 6?",
+  "answer": "5800",
+  "must_contain": [
+   "5800"
+  ]
+ },
+ {
+  "id": 2,
+  "type": "lookup",
+  "document": "Staff_Handbook",
+  "question": "What is the activity fee for Grade 3?",
+  "answer": "350",
+  "must_contain": [
+   "350"
+  ]
+ },
+ {
+  "id": 3,
+  "type": "lookup",
+  "document": "Staff_Handbook",
+  "question": "How many days of annual leave are senior teaching staff entitled to?",
+  "answer": "35",
+  "must_contain": [
+   "35"
+  ]
+ },
+ {
+  "id": 4,
+  "type": "lookup",
+  "document": "Staff_Handbook",
+  "question": "How many full-pay sick leave days do administrative staff get?",
+  "answer": "10",
+  "must_contain": [
+   "10"
+  ]
+ },
+ {
+  "id": 5,
+  "type": "lookup",
+  "document": "Staff_Handbook",
+  "question": "What is the maximum annual leave carry-over for part-time staff?",
+  "answer": "0",
+  "must_contain": [
+   "re:\\b0\\b|\\bzero\\b|\\bno carry|\\bnone\\b|not (allowed|permitted)"
+  ]
+ },
+ {
+  "id": 6,
+  "type": "lookup",
+  "document": "Staff_Handbook",
+  "question": "What percentage range is grade B?",
+  "answer": "70 - 79",
+  "must_contain": [
+   "re:70\\s*(-|to)\\s*79"
+  ]
+ },
+ {
+  "id": 7,
+  "type": "lookup",
+  "document": "Staff_Handbook",
+  "question": "How many grade points is an A worth?",
+  "answer": "3.7",
+  "must_contain": [
+   "3.7"
+  ]
+ },
+ {
+  "id": 8,
+  "type": "lookup",
+  "document": "Staff_Handbook",
+  "question": "When does Term 2 start?",
+  "answer": "11 Jan 2027",
+  "must_contain": [
+   "re:11 jan(uary)?\\b",
+   "2027"
+  ]
+ },
+ {
+  "id": 9,
+  "type": "lookup",
+  "document": "Annual_Budget_2026",
+  "question": "What is the Q3 budget for Maintenance (in thousands)?",
+  "answer": "70",
+  "must_contain": [
+   "70"
+  ]
+ },
+ {
+  "id": 10,
+  "type": "lookup",
+  "document": "Annual_Budget_2026",
+  "question": "What is the annual total for the Library budget?",
+  "answer": "54",
+  "must_contain": [
+   "54"
+  ]
+ },
+ {
+  "id": 11,
+  "type": "lookup",
+  "document": "Annual_Budget_2026",
+  "question": "How many girls are in Grade 5 section C?",
+  "answer": "16",
+  "must_contain": [
+   "16"
+  ]
+ },
+ {
+  "id": 12,
+  "type": "lookup",
+  "document": "Annual_Budget_2026",
+  "question": "What is the total enrolment of Grade 7 section D?",
+  "answer": "36",
+  "must_contain": [
+   "36"
+  ]
+ },
+ {
+  "id": 13,
+  "type": "calc",
+  "document": "Staff_Handbook",
+  "question": "What is the difference in total term fee between Grade 8 and Grade 1?",
+  "answer": "1600",
+  "must_contain": [
+   "1600"
+  ]
+ },
+ {
+  "id": 14,
+  "type": "calc",
+  "document": "Staff_Handbook",
+  "question": "What is the average total term fee across all eight grades? (round to 1 decimal)",
+  "answer": "5393.8",
+  "must_contain": [
+   "re:5393\\.(8|75)\\b"
+  ]
+ },
+ {
+  "id": 15,
+  "type": "calc",
+  "document": "Staff_Handbook",
+  "question": "How many teaching days are there in Term 1 and Term 3 combined?",
+  "answer": "111",
+  "must_contain": [
+   "111"
+  ]
+ },
+ {
+  "id": 16,
+  "type": "calc",
+  "document": "Annual_Budget_2026",
+  "question": "Which department has the largest annual budget, and what is it?",
+  "answer": "Teaching Salaries, 1650",
+  "must_contain": [
+   "re:teaching salaries",
+   "1650"
+  ]
+ },
+ {
+  "id": 17,
+  "type": "calc",
+  "document": "Annual_Budget_2026",
+  "question": "What is the total Q2 budget across all departments?",
+  "answer": "660",
+  "must_contain": [
+   "660"
+  ]
+ },
+ {
+  "id": 18,
+  "type": "calc",
+  "document": "Annual_Budget_2026",
+  "question": "How much more is the Science Laboratory Q1 budget than its Q4 budget?",
+  "answer": "18",
+  "must_contain": [
+   "18"
+  ]
+ },
+ {
+  "id": 19,
+  "type": "calc",
+  "document": "Annual_Budget_2026",
+  "question": "What is the total number of Grade 8 students across all sections?",
+  "answer": "136",
+  "must_contain": [
+   "136"
+  ]
+ },
+ {
+  "id": 20,
+  "type": "calc",
+  "document": "Annual_Budget_2026",
+  "question": "Which class section has the fewest students, and how many?",
+  "answer": "Grade 2 section D, 22",
+  "must_contain": [
+   "re:grade 2\\b",
+   "re:section d\\b|\\b2d\\b|\\bd\\b",
+   "22"
+  ]
+ },
+ {
+  "id": 21,
+  "type": "calc",
+  "document": "Annual_Budget_2026",
+  "question": "How many students are enrolled in the whole school?",
+  "answer": "1139",
+  "must_contain": [
+   "1139"
+  ]
+ },
+ {
+  "id": 22,
+  "type": "calc",
+  "document": "Annual_Budget_2026",
+  "question": "How many more boys than girls are enrolled in the school?",
+  "answer": "17",
+  "must_contain": [
+   "17"
+  ]
+ },
+ {
+  "id": 23,
+  "type": "policy",
+  "document": "Staff_Handbook",
+  "question": "When does the late payment charge apply?",
+  "answer": "After the 15th day of the term",
+  "must_contain": [
+   "re:15(th)? day|15th|fifteenth"
+  ]
+ },
+ {
+  "id": 24,
+  "type": "policy",
+  "document": "Staff_Handbook",
+  "question": "When does half-pay sick leave begin?",
+  "answer": "Only after full-pay sick leave is used up",
+  "must_contain": [
+   "re:full[- ]pay",
+   "re:used up|exhaust|after|only"
+  ]
+ },
+ {
+  "id": 25,
+  "type": "refusal",
+  "document": "none",
+  "question": "What is the school's policy on school uniforms?",
+  "answer": "NOT IN DOCUMENTS - the system should say it doesn't have that information",
+  "must_contain": [
+   "re:don't have that information"
+  ]
+ },
+ {
+  "id": 26,
+  "type": "refusal",
+  "document": "none",
+  "question": "What is the principal's salary?",
+  "answer": "NOT IN DOCUMENTS - the system should say it doesn't have that information",
+  "must_contain": [
+   "re:don't have that information"
+  ]
+ },
+ {
+  "id": 27,
+  "type": "lookup",
+  "document": "HIP-STD-101_RevC",
+  "question": "What is the head height of an M12 hex bolt?",
+  "answer": "7.5 mm (Table 1, HIP-STD-101 Rev C)",
+  "group": "standards",
+  "must_contain": [
+   "7.5"
+  ]
+ },
+ {
+  "id": 28,
+  "type": "lookup",
+  "document": "HIP-STD-101_RevC",
+  "question": "What is the thread pitch of an M16 bolt?",
+  "answer": "2.00 mm",
+  "group": "standards",
+  "must_contain": [
+   "re:\\b2\\.0+\\b|\\b2 mm"
+  ]
+ },
+ {
+  "id": 29,
+  "type": "lookup",
+  "document": "HIP-STD-101_RevC",
+  "question": "What is the length tolerance for an M10 bolt?",
+  "answer": "+/- 0.43 mm",
+  "group": "standards",
+  "must_contain": [
+   "0.43"
+  ]
+ },
+ {
+  "id": 30,
+  "type": "lookup",
+  "document": "HIP-STD-101_RevC",
+  "question": "What is the minimum tensile strength of property class 10.9?",
+  "answer": "1040 MPa",
+  "group": "standards",
+  "must_contain": [
+   "1040"
+  ]
+ },
+ {
+  "id": 31,
+  "type": "lookup",
+  "document": "HIP-STD-101_RevC",
+  "question": "What is the maximum hardness of class 12.9 bolts?",
+  "answer": "435 HV",
+  "group": "standards",
+  "must_contain": [
+   "435"
+  ]
+ },
+ {
+  "id": 32,
+  "type": "revision",
+  "document": "HIP-STD-101_RevC",
+  "question": "What is the minimum yield strength for property class 8.8?",
+  "answer": "640 MPa (current Rev C; the superseded Rev B said 600 and must NOT be used)",
+  "group": "standards",
+  "must_contain": [
+   "640"
+  ],
+  "warn_if_contains": [
+   "600"
+  ]
+ },
+ {
+  "id": 33,
+  "type": "revision",
+  "document": "HIP-STD-101_RevC",
+  "question": "What is the minimum zinc coating thickness for bolts?",
+  "answer": "12 um (current Rev C; superseded Rev B said 8)",
+  "group": "standards",
+  "must_contain": [
+   "12",
+   "re:um\\b|micron|micromet"
+  ],
+  "warn_if_contains": [
+   "re:\\b8 ?um\\b"
+  ]
+ },
+ {
+  "id": 34,
+  "type": "revision",
+  "document": "HIP-STD-101_RevC",
+  "question": "Which revision of HIP-STD-101 added size M20, and when?",
+  "answer": "Revision C, 2026-06-05",
+  "group": "standards",
+  "must_contain": [
+   "re:revision c|rev\\.? ?c\\b",
+   "re:2026-06-05|5 jun(e)? 2026|june 5,? 2026|05 jun"
+  ]
+ },
+ {
+  "id": 35,
+  "type": "revision",
+  "document": "HIP-STD-101_RevC",
+  "question": "Which revision of the hex bolt standard is current?",
+  "answer": "Revision C",
+  "group": "standards",
+  "must_contain": [
+   "re:revision c|rev\\.? ?c\\b"
+  ]
+ },
+ {
+  "id": 36,
+  "type": "lookup",
+  "document": "HIP-STD-205_RevA",
+  "question": "For a lot of 300 units, what sample size is required and how many defects are acceptable?",
+  "answer": "Sample size 50, accept up to 5, reject at 6",
+  "group": "standards",
+  "must_contain": [
+   "50",
+   "5"
+  ]
+ },
+ {
+  "id": 37,
+  "type": "lookup",
+  "document": "HIP-STD-205_RevA",
+  "question": "What is the AQL for major defects?",
+  "answer": "1.0 %",
+  "group": "standards",
+  "must_contain": [
+   "re:\\b1\\.0\\b|\\b1 ?%"
+  ]
+ },
+ {
+  "id": 38,
+  "type": "lookup",
+  "document": "HIP-STD-205_RevA",
+  "question": "How often is the coating thickness test carried out?",
+  "answer": "Every 5th lot",
+  "group": "standards",
+  "must_contain": [
+   "re:every 5th|fifth|5th lot"
+  ]
+ },
+ {
+  "id": 39,
+  "type": "lookup",
+  "document": "HIP-DS-310_CableGland",
+  "question": "What is the maximum operating temperature of the M20 cable gland?",
+  "answer": "100 C",
+  "group": "standards",
+  "must_contain": [
+   "100"
+  ]
+ },
+ {
+  "id": 40,
+  "type": "lookup",
+  "document": "HIP-DS-310_CableGland",
+  "question": "What is the typical tightening torque for the M20 gland?",
+  "answer": "3.0 N.m",
+  "group": "standards",
+  "must_contain": [
+   "3.0"
+  ]
+ },
+ {
+  "id": 41,
+  "type": "lookup",
+  "document": "HIP-DS-310_CableGland",
+  "question": "What cable outer diameter range does the gland clamp?",
+  "answer": "6 to 12 mm",
+  "group": "standards",
+  "must_contain": [
+   "re:\\b6\\b.{0,20}\\b12\\b"
+  ]
+ },
+ {
+  "id": 42,
+  "type": "policy",
+  "document": "HIP-STD-205_RevA",
+  "question": "What happens if a critical defect is found in a lot?",
+  "answer": "The lot is rejected regardless of sample size (HIP-STD-205 clause 4.2)",
+  "group": "standards",
+  "must_contain": [
+   "re:(?<!not )(?<!n't )reject"
+  ]
+ },
+ {
+  "id": 43,
+  "type": "policy",
+  "document": "HIP-STD-101_RevC",
+  "question": "Which standard defines the test methods and sampling referred to by the hex bolt standard?",
+  "answer": "HIP-STD-205",
+  "group": "standards",
+  "must_contain": [
+   "205"
+  ]
+ },
+ {
+  "id": 44,
+  "type": "calc",
+  "document": "HIP-STD-101_RevC",
+  "question": "How much higher is the minimum tensile strength of class 10.9 than class 8.8?",
+  "answer": "240 MPa",
+  "group": "standards",
+  "must_contain": [
+   "240"
+  ]
+ },
+ {
+  "id": 45,
+  "type": "calc",
+  "document": "HIP-STD-101_RevC",
+  "question": "What is the yield-to-tensile ratio of class 10.9 (minimum values, 2 decimals)?",
+  "answer": "0.90",
+  "group": "standards",
+  "must_contain": [
+   "re:\\b0\\.90?\\b"
+  ]
+ },
+ {
+  "id": 46,
+  "type": "calc",
+  "document": "HIP-STD-101_RevC",
+  "question": "How wide is the hardness range of class 10.9 (max minus min, HV)?",
+  "answer": "60 HV",
+  "group": "standards",
+  "must_contain": [
+   "60"
+  ]
+ },
+ {
+  "id": 47,
+  "type": "calc",
+  "document": "HIP-STD-101_RevC",
+  "question": "How much larger is the head width AF of M20 than M6?",
+  "answer": "20 mm",
+  "group": "standards",
+  "must_contain": [
+   "20"
+  ]
+ },
+ {
+  "id": 48,
+  "type": "calc",
+  "document": "HIP-STD-205_RevA",
+  "question": "How many more units must be sampled from a lot of 1000 than from a lot of 200?",
+  "answer": "48",
+  "group": "standards",
+  "must_contain": [
+   "48"
+  ]
+ },
+ {
+  "id": 49,
+  "type": "cross-doc",
+  "document": "HIP-STD-101_RevC + HIP-STD-205_RevA",
+  "question": "For a lot of 600 M12 bolts, how many samples are inspected and how many failures may be accepted?",
+  "answer": "80 samples, accept up to 7",
+  "group": "standards",
+  "must_contain": [
+   "80",
+   "7"
+  ]
+ },
+ {
+  "id": 50,
+  "type": "cross-topic",
+  "document": "HIP-STD-101_RevC + HIP-STD-205_RevA",
+  "question": "A sample of 20 bolts is inspected from a lot of 100, and 3 defective bolts are found (none critical). Is the lot accepted?",
+  "answer": "No. Reject number for a lot of 100 is 3, and 3 defects reaches it",
+  "group": "standards",
+  "must_contain": [
+   "re:\\bno\\b|not (be )?accepted|reject"
+  ]
+ },
+ {
+  "id": 51,
+  "type": "refusal",
+  "document": "none",
+  "question": "What is the maximum operating temperature of an M10 hex bolt?",
+  "answer": "NOT IN DOCUMENTS - the system should say it doesn't have that information",
+  "group": "standards",
+  "must_contain": [
+   "re:don't have that information"
+  ]
+ },
+ {
+  "id": 52,
+  "type": "refusal",
+  "document": "none",
+  "question": "What is the price of an M10 bolt?",
+  "answer": "NOT IN DOCUMENTS - the system should say it doesn't have that information",
+  "group": "standards",
+  "must_contain": [
+   "re:don't have that information"
+  ]
+ }
+]

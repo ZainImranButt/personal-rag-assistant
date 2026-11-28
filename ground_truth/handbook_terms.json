@@ -1,0 +1,36 @@
+{
+ "table": "handbook_terms",
+ "document": "Staff_Handbook",
+ "header": [
+  "Term",
+  "Start Date",
+  "End Date",
+  "Teaching Days"
+ ],
+ "rows": [
+  [
+   "Term 1",
+   "04 Sep 2026",
+   "18 Dec 2026",
+   62
+  ],
+  [
+   "Term 2",
+   "11 Jan 2027",
+   "02 Apr 2027",
+   58
+  ],
+  [
+   "Term 3",
+   "19 Apr 2027",
+   "25 Jun 2027",
+   49
+  ],
+  [
+   "Total",
+   "",
+   "",
+   169
+  ]
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "table": "handbook_leave",
+ "document": "Staff_Handbook",
+ "header": [
+  "Staff Category",
+  "Annual Entitled",
+  "Annual Max Carry-over",
+  "Sick Full Pay",
+  "Sick Half Pay",
+  "Casual Days per Year"
+ ],
+ "rows": [
+  [
+   "Teaching staff",
+   30,
+   10,
+   12,
+   6,
+   8
+  ],
+  [
+   "Senior teaching staff",
+   35,
+   12,
+   15,
+   8,
+   8
+  ],
+  [
+   "Administrative staff",
+   24,
+   6,
+   10,
+   5,
+   10
+  ],
+  [
+   "Support staff",
+   21,
+   5,
+   8,
+   4,
+   10
+  ],
+  [
+   "Part-time staff",
+   12,
+   0,
+   5,
+   2,
+   4
+  ]
+ ]
+}

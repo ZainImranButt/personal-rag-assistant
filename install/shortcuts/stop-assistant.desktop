@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Stop Assistant
+Comment=Stop the Document Assistant (it starts again with Restart Assistant or when the computer restarts)
+Exec=sh -c "systemctl --user stop rag-assistant.service && notify-send 'Document Assistant' 'Stopped. Use Restart Assistant to start it again.'"
+Icon=process-stop
+Terminal=false
+Categories=Office;
