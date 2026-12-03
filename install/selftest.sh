@@ -37,7 +37,7 @@ if curl -fsS -o /dev/null http://127.0.0.1:11434/api/version; then
     pass "Ollama is running ($(ollama --version 2>&1 | tail -1))"
     systemctl show ollama --property=Environment | grep -q LLAMA_ARG_CACHE_RAM= \
         && pass "Ollama prompt-cache memory limit is set" || fail "Ollama prompt-cache limit missing (re-run install.sh)"
-    ollama list | grep -q '^llama3.1:8b' && pass "model llama3.1:8b is installed" || fail "model llama3.1:8b is missing"
+    ollama list | grep -q '^qwen3.5:9b' && pass "model qwen3.5:9b is installed" || fail "model qwen3.5:9b is missing"
 else
     fail "Ollama is not running (sudo systemctl restart ollama)"
 fi

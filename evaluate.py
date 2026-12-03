@@ -393,6 +393,7 @@ def main():
         return 0
     import school_app
     args.model = args.model or school_app.OLLAMA_MODEL
+    school_app.OLLAMA_MODEL = args.model       # follow-ups are rewritten by the model under test too
     args.types = set(args.types.split(",")) if args.types else None
     args.ids = {int(i) for i in args.ids.split(",")} if args.ids else None
     return run_retrieval(args) if args.retrieval_only else run(args)

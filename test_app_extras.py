@@ -242,6 +242,30 @@ def test_a_code_with_spaces_in_odd_places_is_still_matched():
     assert named("milstd 1325a") == ["MIL-STD-1325A"]
     assert named("std 13 table") == [] and named("MIL-STD-167-2 limits") == []   # part of a code is not the code
 
+def test_thinking_models_are_asked_to_answer_directly():
+    import types
+    class Client:
+        def __init__(self, caps=None, fail=False):
+            self.caps, self.fail, self.sent = caps, fail, []
+        def show(self, model):
+            if self.fail:
+                raise ConnectionError("no show")
+            return types.SimpleNamespace(capabilities=self.caps)
+        def generate(self, **kw):
+            self.sent.append(kw)
+            return {"response": "ok"}
+    app._THINKS.clear()
+    c = Client(["completion", "thinking"]); app.ask_model(c, model="qwen-x", prompt="p")
+    assert c.sent[-1].get("think") is False                       # thinking model: reasoning switched off
+    c = Client(["completion"]); app.ask_model(c, model="llama-x", prompt="p")
+    assert "think" not in c.sent[-1]                              # ordinary model: nothing added
+    c = Client(fail=True); app.ask_model(c, model="old-x", prompt="p")
+    assert "think" not in c.sent[-1]                              # Ollama cannot say: left as it is
+    c = Client(["thinking"]); app.ask_model(c, model="qwen-x", prompt="p", think=True)
+    assert c.sent[-1]["think"] is True                            # an explicit choice is kept
+    assert app.trim_answer("<think>\nlet me see\n</think>\n\nANSWER: 42 (a.pdf, page 1)") == "42 (a.pdf, page 1)"
+    assert app.trim_answer("42 (a.pdf, page 1)") == "42 (a.pdf, page 1)"
+
 
 
 if __name__ == "__main__":

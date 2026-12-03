@@ -25,7 +25,7 @@ KB_DIR = "./kb_chroma"
 DOCS_DIR = Path(__file__).resolve().parent / "documents"   # the original files, opened when a source is clicked
 COLLECTION_NAME = "school_company_kb"
 EMBEDDING_MODEL = "all-MiniLM-L6-v2"
-OLLAMA_MODEL = "llama3.1:8b"
+OLLAMA_MODEL = os.environ.get("RAG_MODEL", "qwen3.5:9b")    # the answering model (chosen over llama3.1:8b by test, Dec 2026); RAG_MODEL tries another one
 N_RESULTS = 15       # with one place per table; 10 cut off the second answer of multi-answer questions
 MAX_ANSWER_TOKENS = 600  # hard stop: a model stuck repeating itself must never hang the app
 NUM_CTX = 8192          # Ollama's default window is much smaller; 10 sources + rules need room
@@ -366,9 +366,26 @@ def make_client(ollama):
     return ollama.Client(timeout=MODEL_TIMEOUT) if hasattr(ollama, "Client") else ollama
 
 
+_THINKS = {}
+
+
+def thinks(ollama, model):
+    """Whether the model writes out its reasoning before answering ('thinking' models such as Qwen3). Asked once
+    per model from Ollama's own list of what the model can do; if Ollama cannot say, the model is left as it is."""
+    if model not in _THINKS:
+        try:
+            _THINKS[model] = "thinking" in (getattr(ollama.show(model), "capabilities", None) or [])
+        except Exception:                            # noqa: BLE001 - an older Ollama or a missing model
+            _THINKS[model] = False
+    return _THINKS[model]
+
+
 def ask_model(ollama, retries=1, wait=5, **kwargs):
     """ollama.generate with one retry after a short pause. Raises ModelUnavailable if it still fails,
-    so a dropped connection becomes a clear message and never a crash."""
+    so a dropped connection becomes a clear message and never a crash. A thinking model is asked to answer
+    directly: its reasoning is slow and can use up the answer's token limit before the answer starts."""
+    if kwargs.get("model") and "think" not in kwargs and thinks(ollama, kwargs["model"]):
+        kwargs["think"] = False
     last = None
     for attempt in range(retries + 1):
         try:
@@ -382,6 +399,7 @@ def ask_model(ollama, retries=1, wait=5, **kwargs):
 
 def trim_answer(text):
     """The model's answer without a leading 'ANSWER:' and without anything after a second 'ANSWER:' / 'QUESTION:' block."""
+    text = re.sub(r"<think>.*?(?:</think>|$)", "", text.strip(), flags=re.S | re.I)   # reasoning, if a model still shows it
     text = re.sub(r"^\s*ANSWER\s*:\s*", "", text.strip(), flags=re.I)
     return _PROMPT_ECHO.split(text, 1)[0].strip()
 

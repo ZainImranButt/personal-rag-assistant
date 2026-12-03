@@ -16,7 +16,7 @@ set -Eeuo pipefail
 PY_APP=3.10.21          # Python for the app (tested on the development PC)
 PY_CONVERT=3.11.18      # Python for the document converter (Docling)
 OLLAMA_VERSION=0.33.2
-MODEL=llama3.1:8b
+MODEL=qwen3.5:9b
 MODEL_ID=46e0c10c039e   # the exact model build that was tested ("ollama list" shows this ID)
 MIN_DRIVER=580          # PyTorch here is built for CUDA 13, which needs NVIDIA driver 580 or newer
 CACHE_RAM_MB=1024       # Ollama prompt-cache limit: the default (8 GB) froze the development PC
