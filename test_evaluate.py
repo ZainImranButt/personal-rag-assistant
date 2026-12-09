@@ -1,5 +1,5 @@
 """Tests for evaluate.py and the load_kb/generate_answer split in school_app.py.
-Run in the rag-assistant env:  python3 test_evaluate.py   (needs gold_questions.json next to it)"""
+Run in the rag-assistant env:  python3 test_evaluate.py   (needs gold_questions.json next to it, or samples_gold.json one folder up)"""
 import json, sys, tempfile, types
 from pathlib import Path
 import evaluate as ev
@@ -34,7 +34,10 @@ check("citation 'Table 2' removed", not found("2", "see Table 2 for details", st
 check("real number kept next to a citation", found("50", "Sample size 50 (page 5)", strip=True))
 
 print("grading against the gold file")
-gold = json.load(open("gold_questions.json"))
+_here = Path(__file__).resolve().parent
+# next to the test on the development PC; on an installed PC the same file is ~/rag-assistant/samples_gold.json
+_gold = next(p for p in (_here / "gold_questions.json", _here.parent / "samples_gold.json", Path("gold_questions.json")) if p.exists())
+gold = json.load(open(_gold))
 check("52 gold questions", len(gold) == 52)
 check("every gold question has must_contain", all(g.get("must_contain") for g in gold))
 ids = [g["id"] for g in gold]

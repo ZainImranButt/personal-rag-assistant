@@ -44,3 +44,7 @@ _old_*/
 _to_delete*
 *.log
 env_*.txt
+
+# self-test path check (Dec 2026)
+kb_selftest/
+staging_selftest/

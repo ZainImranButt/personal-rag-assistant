@@ -17,10 +17,11 @@ PY_APP=3.10.21          # Python for the app (tested on the development PC)
 PY_CONVERT=3.11.18      # Python for the document converter (Docling)
 OLLAMA_VERSION=0.33.2
 MODEL=qwen3.5:9b
-MODEL_ID=46e0c10c039e   # the exact model build that was tested ("ollama list" shows this ID)
+MODEL_ID=56671c2ab938   # the exact model build that was tested ("ollama list" shows this ID)
 MIN_DRIVER=580          # PyTorch here is built for CUDA 13, which needs NVIDIA driver 580 or newer
 CACHE_RAM_MB=1024       # Ollama prompt-cache limit: the default (8 GB) froze the development PC
 PORT=7860
+MINIFORGE=26.9.4-2      # pinned: the release that was tested (its checksum file is per version)
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 RELEASE="$(dirname "$HERE")"
@@ -42,6 +43,16 @@ die()  { printf '\n\033[1;31mSTOPPED: %s\033[0m\n\nNothing is broken; fix the pr
 done_step() { grep -qx "$1" "$STATE" 2>/dev/null; }
 mark()      { echo "$1" >> "$STATE"; }
 trap 'die "an unexpected error on line $LINENO (see the log)"' ERR
+# Ubuntu's servers are sometimes briefly out of sync ("Mirror sync in progress?"): try again before giving up
+apt_update() {
+    local i
+    for i in 1 2 3; do
+        sudo apt-get update -y && return 0
+        warn "refreshing Ubuntu's package lists failed (attempt $i of 3); trying again in 30 seconds"
+        sleep 30
+    done
+    return 1
+}
 
 [ "$(id -u)" -ne 0 ] || die "do not run this with sudo. Run it as your normal user: bash install/install.sh"
 [ -f "$RELEASE/app/school_app.py" ] || die "run this from the unpacked release folder (app/school_app.py not found next to install/)"
@@ -52,6 +63,12 @@ echo "Release: $(cat "$RELEASE/VERSION" 2>/dev/null || echo unknown)   Install f
 # ---------------------------------------------------------------- 1. checks
 step_preflight() {
     say "1/9 Checking this computer"
+    sudo -v || die "administrator password needed"
+    # a fresh Ubuntu desktop has no 'curl', and some have no 'lspci': install them before they are used below
+    if ! command -v curl >/dev/null || ! command -v lspci >/dev/null; then
+        apt_update >/dev/null || die "no internet connection (could not reach Ubuntu's package servers)"
+        sudo DEBIAN_FRONTEND=noninteractive apt-get install -y curl pciutils >/dev/null || die "could not install curl and pciutils"
+    fi
     . /etc/os-release
     case "$VERSION_ID" in
         22.04|24.04) ok "Ubuntu $VERSION_ID" ;;
@@ -59,7 +76,7 @@ step_preflight() {
     esac
     [ "$(uname -m)" = x86_64 ] || die "this needs a 64-bit Intel/AMD computer (found $(uname -m))"
     lspci 2>/dev/null | grep -qi nvidia || die "no NVIDIA graphics card found (lspci)"
-    ok "NVIDIA card: $(lspci | grep -i 'vga\|3d' | grep -i nvidia | head -1 | sed 's/.*: //')"
+    ok "NVIDIA card: $(lspci | grep -i nvidia | grep -iE 'vga|3d' | head -1 | sed 's/.*: //' || true)"
     local free_gb ram_gb
     free_gb=$(df -BG --output=avail "$TARGET" | tail -1 | tr -dc 0-9)
     [ "$free_gb" -ge 40 ] || die "only ${free_gb} GB free in $TARGET; at least 40 GB is needed"
@@ -69,13 +86,12 @@ step_preflight() {
     ok "${ram_gb} GB memory"
     curl -fsS --max-time 15 -o /dev/null https://ollama.com || die "no internet connection (could not reach ollama.com)"
     ok "internet connection"
-    sudo -v || die "administrator password needed"
 }
 
 # ---------------------------------------------------------------- 2. system packages
 step_packages() {
     say "2/9 Installing system packages"
-    sudo apt-get update -y
+    apt_update || die "could not refresh Ubuntu's package lists (internet down, or Ubuntu's servers busy: try again later)"
     sudo DEBIAN_FRONTEND=noninteractive apt-get install -y curl ca-certificates rsync pciutils git \
         libgl1 libglib2.0-0 fonts-dejavu-core libnotify-bin xdg-utils xdg-user-dirs ubuntu-drivers-common mokutil \
         software-properties-common zstd
@@ -98,14 +114,16 @@ step_driver() {
          message repeats: run 'nvidia-smi' and 'mokutil --sb-state' and send the output."
     fi
     [ -n "$have" ] && warn "driver $have is too old (need $MIN_DRIVER or newer); installing a newer one"
-    local sb=off ver v
+    local sb=off ver v offered
     mokutil --sb-state 2>/dev/null | grep -qi "SecureBoot enabled" && sb=on
     say "Secure Boot is $sb"
     # Ubuntu's own drivers come with kernel modules signed by Canonical, which Secure Boot already trusts:
     # no key to enroll, no password, no blue screen. 'ubuntu-drivers' always installs those signed modules.
     # the newest '-open' driver Ubuntu offers for this card that also has Canonical-signed kernel modules
     ver=""
-    for v in $(ubuntu-drivers list 2>/dev/null | grep -oE 'nvidia-driver-[0-9]+-open\b' | grep -oE '[0-9]+' | sort -un); do
+    local offered
+    offered=$(ubuntu-drivers list 2>/dev/null | grep -oE 'nvidia-driver-[0-9]+-open\b' | grep -oE '[0-9]+' | sort -un || true)
+    for v in $offered; do
         apt-cache search --names-only "^linux-modules-nvidia-${v}-open-generic" 2>/dev/null | grep -q . && ver=$v
     done
     if [ -n "$ver" ] && [ "$ver" -ge "$MIN_DRIVER" ]; then
@@ -122,7 +140,7 @@ step_driver() {
     else
         warn "Ubuntu's list has no signed driver $MIN_DRIVER+; Secure Boot is off, so the graphics-drivers PPA is used"
         sudo add-apt-repository -y ppa:graphics-drivers/ppa
-        sudo apt-get update -y
+        apt_update || die "could not refresh the package lists after adding the graphics-drivers PPA"
         local pkg
         pkg=$(apt-cache search --names-only '^nvidia-driver-[0-9]+-open$' | awk '{print $1}' | sort -t- -k3 -n | tail -1)
         [ -n "$pkg" ] && [ "$(echo "$pkg" | cut -d- -f3)" -ge "$MIN_DRIVER" ] || die "could not find NVIDIA driver $MIN_DRIVER or newer"
@@ -170,8 +188,9 @@ make_env() {   # name python_version requirements_file
     if [ ! -x "$env/bin/python" ]; then
         "$CONDA/bin/conda" create -y -q -n "$1" "python=$2" || "$CONDA/bin/conda" create -y -q -n "$1" "python=${2%.*}"
     fi
-    env -u PYTHONPATH "$env/bin/python" -m pip install -q --upgrade pip
-    env -u PYTHONPATH "$env/bin/python" -m pip install --no-cache-dir -r "$req"
+    env -u PYTHONPATH "$env/bin/python" -m pip install -q --upgrade pip || die "could not update pip for '$1' (internet?)"
+    env -u PYTHONPATH "$env/bin/python" -m pip install --no-cache-dir -r "$req" \
+        || die "installing the Python packages for '$1' failed (see the lines above; usually the internet dropped: run the installer again)"
     echo "$stamp" > "$env/.requirements_stamp"
     ok "$1 environment (Python $("$env/bin/python" -c 'import platform;print(platform.python_version())'))"
 }
@@ -179,12 +198,15 @@ make_env() {   # name python_version requirements_file
 step_python() {
     say "5/9 Python environments (large download, about 10-20 minutes)"
     if [ ! -x "$CONDA/bin/conda" ]; then
-        local f=/tmp/Miniforge3-Linux-x86_64.sh
-        curl -fsSL -o "$f" https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Linux-x86_64.sh
-        curl -fsSL -o "$f.sha256" https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Linux-x86_64.sh.sha256
-        (cd /tmp && sha256sum -c <(awk '{print $1"  Miniforge3-Linux-x86_64.sh"}' "$f.sha256")) || die "Miniforge download is corrupt"
-        bash "$f" -b -p "$CONDA"
-        rm -f "$f" "$f.sha256"
+        local name="Miniforge3-$MINIFORGE-Linux-x86_64.sh" dir
+        dir=$(mktemp -d)
+        curl -fsSL -o "$dir/$name" "https://github.com/conda-forge/miniforge/releases/download/$MINIFORGE/$name" \
+            || die "could not download Miniforge $MINIFORGE from github.com"
+        curl -fsSL -o "$dir/$name.sha256" "https://github.com/conda-forge/miniforge/releases/download/$MINIFORGE/$name.sha256" \
+            || die "could not download the Miniforge checksum from github.com"
+        (cd "$dir" && sha256sum -c "$name.sha256") || die "the Miniforge download is corrupt; run the installer again"
+        bash "$dir/$name" -b -p "$CONDA"
+        rm -rf "$dir"
     fi
     ok "Miniforge at $CONDA (separate from any other Python on this computer)"
     make_env rag-assistant "$PY_APP" requirements-app.txt

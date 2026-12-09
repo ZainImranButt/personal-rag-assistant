@@ -13,6 +13,7 @@ REPORT="$TARGET/selftest_report.txt"
 PORT=7860
 MIN_DRIVER=580
 MIN_PASS=48                    # of the 52 sample questions (52/52 on the development PC)
+MODEL=qwen3.5:9b               # the answering model (school_app.OLLAMA_MODEL)
 fails=0
 lines=()
 
@@ -37,7 +38,7 @@ if curl -fsS -o /dev/null http://127.0.0.1:11434/api/version; then
     pass "Ollama is running ($(ollama --version 2>&1 | tail -1))"
     systemctl show ollama --property=Environment | grep -q LLAMA_ARG_CACHE_RAM= \
         && pass "Ollama prompt-cache memory limit is set" || fail "Ollama prompt-cache limit missing (re-run install.sh)"
-    ollama list | grep -q '^qwen3.5:9b' && pass "model qwen3.5:9b is installed" || fail "model qwen3.5:9b is missing"
+    ollama list | grep -q "^$MODEL" && pass "model $MODEL is installed" || fail "model $MODEL is missing"
 else
     fail "Ollama is not running (sudo systemctl restart ollama)"
 fi
@@ -65,6 +66,9 @@ trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$tmp/school" "$tmp/company"
 cp "$TARGET/samples/Staff_Handbook.docx" "$TARGET/samples/Annual_Budget_2026.pdf" "$tmp/school/"
 cp "$TARGET/samples/HIP-STD-101_RevC.pdf" "$TARGET/samples/HIP-STD-205_RevA.docx" "$TARGET/samples/HIP-DS-310_CableGland.pdf" "$tmp/company/"
+# free the graphics card first, as the app does before reading a document: the answering model is loaded
+# (the app warms it up) and the document reader needs graphics memory too. The questions below reload it.
+curl -fsS -o /dev/null http://127.0.0.1:11434/api/generate -d "{\"model\": \"$MODEL\", \"keep_alive\": 0}" 2>/dev/null || true
 t0=$(date +%s)
 ( cd "$tmp" \
   && py "$PYC" "$APP/convert_docs.py" school/* --group school \
