@@ -95,25 +95,40 @@ step_driver() {
     fi
     if [ -f "$TARGET/.driver_installed" ]; then
         die "the driver was installed but is not working yet. Did you restart the computer? If you did and this
-         message repeats: run 'nvidia-smi' and send the output (Secure Boot may have blocked it - see the guide)."
+         message repeats: run 'nvidia-smi' and 'mokutil --sb-state' and send the output."
     fi
     [ -n "$have" ] && warn "driver $have is too old (need $MIN_DRIVER or newer); installing a newer one"
-    local pkg
-    pkg=$(ubuntu-drivers list 2>/dev/null | grep -oE '^nvidia-driver-[0-9]+-open' | sort -t- -k3 -n | tail -1 || true)
-    if [ -z "$pkg" ] || [ "$(echo "$pkg" | cut -d- -f3)" -lt "$MIN_DRIVER" ]; then
-        warn "Ubuntu's list has no driver $MIN_DRIVER+; adding the official graphics-drivers PPA"
+    local sb=off ver v
+    mokutil --sb-state 2>/dev/null | grep -qi "SecureBoot enabled" && sb=on
+    say "Secure Boot is $sb"
+    # Ubuntu's own drivers come with kernel modules signed by Canonical, which Secure Boot already trusts:
+    # no key to enroll, no password, no blue screen. 'ubuntu-drivers' always installs those signed modules.
+    # the newest '-open' driver Ubuntu offers for this card that also has Canonical-signed kernel modules
+    ver=""
+    for v in $(ubuntu-drivers list 2>/dev/null | grep -oE 'nvidia-driver-[0-9]+-open\b' | grep -oE '[0-9]+' | sort -un); do
+        apt-cache search --names-only "^linux-modules-nvidia-${v}-open-generic" 2>/dev/null | grep -q . && ver=$v
+    done
+    if [ -n "$ver" ] && [ "$ver" -ge "$MIN_DRIVER" ]; then
+        say "Installing Ubuntu's signed NVIDIA driver $ver (this takes a few minutes)"
+        sudo ubuntu-drivers install "nvidia:${ver}-open"
+        dpkg -l "linux-modules-nvidia-${ver}-open-*" 2>/dev/null | grep -q '^ii' \
+            || die "the signed kernel modules for driver $ver were not installed; send the output above"
+    elif [ "$sb" = on ]; then
+        # The only drivers left would be built on this PC (DKMS). Under Secure Boot those need a key enrolled at
+        # the next start; that is easy to get wrong without a screen in front of you, so stop and explain.
+        die "Ubuntu offers no signed NVIDIA driver $MIN_DRIVER+ for this PC (have you run 'sudo apt update && sudo apt upgrade'
+         and restarted?). Two ways on: switch Secure Boot OFF in the BIOS and run the installer again, or send
+         the output of 'ubuntu-drivers list' to whoever installed the assistant."
+    else
+        warn "Ubuntu's list has no signed driver $MIN_DRIVER+; Secure Boot is off, so the graphics-drivers PPA is used"
         sudo add-apt-repository -y ppa:graphics-drivers/ppa
         sudo apt-get update -y
+        local pkg
         pkg=$(apt-cache search --names-only '^nvidia-driver-[0-9]+-open$' | awk '{print $1}' | sort -t- -k3 -n | tail -1)
+        [ -n "$pkg" ] && [ "$(echo "$pkg" | cut -d- -f3)" -ge "$MIN_DRIVER" ] || die "could not find NVIDIA driver $MIN_DRIVER or newer"
+        say "Installing $pkg (this takes a few minutes)"
+        sudo DEBIAN_FRONTEND=noninteractive apt-get install -y "$pkg"
     fi
-    [ -n "$pkg" ] && [ "$(echo "$pkg" | cut -d- -f3)" -ge "$MIN_DRIVER" ] || die "could not find NVIDIA driver $MIN_DRIVER or newer"
-    if mokutil --sb-state 2>/dev/null | grep -qi enabled; then
-        warn "Secure Boot is ON. During this install you may be asked to choose a password (write it down).
-         After the restart a blue 'MOK management' screen appears: choose 'Enroll MOK', 'Continue', 'Yes',
-         type that password, then 'Reboot'. Without this the driver cannot load."
-    fi
-    say "Installing $pkg (this takes a few minutes)"
-    sudo DEBIAN_FRONTEND=noninteractive apt-get install -y "$pkg"
     touch "$TARGET/.driver_installed"
     printf '\n\033[1;32mThe graphics driver is installed. RESTART THE COMPUTER NOW, then run the same command again:\033[0m\n'
     printf '    cd "%s" && bash install/install.sh\n\n' "$RELEASE"
